@@ -6,6 +6,14 @@
 
 [给 AGENT 的运行步骤](AGENT.md) · [采集登记表模板](manifest.template.csv) · [Mermaid 源码](flow.mmd)
 
+## 数据流图
+
+YOLOv8n-seg 为每块荧光预测一个框和一张掩膜，再把所有掩膜合并成原图大小的黑白图。图中的实例数表示检出的荧光块数，同一颗牙上可以有多块荧光。
+
+![YOLOv8n-seg 从多边形标注与训练到多尺度预测、实例筛选和掩膜合并的数据流图](docs/yolo.png)
+
+[查看高清原图](docs/yolo.png) · [查看 SVG 矢量图](docs/yolo.svg) · [对照 U-Net 数据流图](https://github.com/Akeeeh/multi-tooth-training#数据流图)
+
 ## 从 GitHub 下载并试跑
 
 本项目用 YOLOv8n-seg 预测每块荧光的轮廓，训练标签为单类多边形 TXT。持有同尺寸黑白 PNG 标签时，可以使用配套的 [U-Net 多牙语义分割项目](https://github.com/Akeeeh/multi-tooth-training)。两套代码独立运行。比较时应按人员编号统一分组，保留相同的测试人员。
@@ -67,7 +75,7 @@ python smoke.py outputs/first_smoke
 
 拿到照片后，程序会估计训练标签在三种尺寸下的保留情况。先看小块和人工标签能否对上，再比较 640 与 960 的验证效果和显存消耗。如果提高尺寸没有减少漏检，继续用 640。
 
-## 数据流图
+## 从采集复核到独立测试
 
 ```mermaid
 flowchart TD
