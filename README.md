@@ -1,5 +1,7 @@
 # YOLOv8n-seg 多牙荧光照片分割
 
+**[快速运行](#从-github-下载并试跑)** · [训练说明](AGENT.md) · [项目主页](https://github.com/Akeeeh)
+
 **第一阶段只回答一个问题。照片里，哪些像素属于牙面上能看见的紫红色荧光？**
 
 设想一张照片拍到了 5 颗牙，只有两处符合条件的荧光。标注时沿两处色块各描一圈，其他位置留空。模型将来应在这两处涂白，其余位置涂黑。这张黑白图叫“掩膜”。把白色区域变成彩色盖回原照片，就能看它有没有漏掉小块、有没有把牙龈也圈进去。
@@ -18,7 +20,7 @@ YOLOv8n-seg 为每块荧光预测一个框和一张掩膜，再把所有掩膜�
 
 本项目用 YOLOv8n-seg 预测每块荧光的轮廓，训练标签为单类多边形 TXT。持有同尺寸黑白 PNG 标签时，可以使用配套的 [U-Net 多牙语义分割项目](https://github.com/Akeeeh/multi-tooth-training)。两套代码独立运行。比较时应按人员编号统一分组，保留相同的测试人员。
 
-使用有仓库权限的账户克隆项目，在已装好匹配版本的 PyTorch 和 torchvision 的 Python 环境中运行。
+直接克隆公开仓库，在已装好匹配版本的 PyTorch 和 torchvision 的 Python 环境中运行。
 
 ```bash
 git clone https://github.com/Akeeeh/fluorescence-yolo.git
@@ -29,6 +31,9 @@ python smoke.py outputs/first_smoke
 ```
 
 模拟测试会生成几何图案和随机权重，成功后写出 `outputs/first_smoke/smoke.json`。再次运行需换用新目录。GitHub 仓库不包含真实照片、个人清单、运行目录或模型权重。正式训练请按 [训练说明](AGENT.md) 准备标注和初始权重。目前只验证了 CPU 模拟流程，尚未验证真实照片识别效果。
+
+<details>
+<summary>展开采集、标注、实验设计与评价说明</summary>
 
 ## 采集之前先统一三件事
 
@@ -109,3 +114,17 @@ flowchart TD
 - **换个人还有用吗？** 同时看每人的结果，不让照片特别多的一个人主导结论。
 
 模型圈得好只能说明它学会了这套标注规则。此阶段不输出成熟度、疾病程度、诊断或治疗建议。
+
+</details>
+
+## 项目系列
+
+[AI 护牙精灵](https://github.com/Akeeeh/ai-tooth-protection-elf)提供 Flutter 与 HTML 演示界面；[U-Net](https://github.com/Akeeeh/multi-tooth-training) 与 [YOLO](https://github.com/Akeeeh/fluorescence-yolo)分别探索语义分割和实例分割。三个项目独立运行，模型尚未接入应用。对照实验应统一人员划分，并在原图尺寸比较前景掩膜。
+
+## 许可与使用范围
+
+仓库公开提供源码查看，尚未设置本项目的代码许可证；依赖及第三方内容遵循各自许可。仓库不提供真实照片、个人清单或训练好的识别权重。合成流程检查不能替代真实数据效果验证。
+
+---
+
+主页整理：2026-12-17。此次仅调整文档与导航，原实验配置和验证记录保留。
