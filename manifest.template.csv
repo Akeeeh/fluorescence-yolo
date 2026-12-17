@@ -1,0 +1,4 @@
+image_id,person_id,session_id,image,label,status,small,red_gum,split,device,exposure,white_balance,light,notes
+img001,p001,s01,images/img001.png,labels/img001.txt,positive,1,1,,unknown,unknown,unknown,unknown,示例 少量目标且牙龈较红
+img002,p001,s02,images/img002.jpg,labels/img002.txt,negative,0,1,,unknown,unknown,unknown,unknown,示例 已复核无目标且标签文件为空
+img003,p002,s03,images/img003.png,labels/img003.txt,pending,0,0,,unknown,unknown,unknown,unknown,示例 待复核时禁止进入训练
