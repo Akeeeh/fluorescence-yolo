@@ -1,4 +1,4 @@
-# YOLOv8n-seg 多牙荧光照片分割
+# 多牙荧光实例分割 · YOLOv8n-seg
 
 **[快速运行](#从-github-下载并试跑)** · [训练说明](AGENT.md) · [项目主页](https://github.com/Akeeeh)
 
@@ -14,17 +14,17 @@ YOLOv8n-seg 为每块荧光预测一个框和一张掩膜，再把所有掩膜�
 
 ![YOLOv8n-seg 从多边形标注与训练到多尺度预测、实例筛选和掩膜合并的数据流图](docs/yolo.png)
 
-[查看高清原图](docs/yolo.png) · [查看 SVG 矢量图](docs/yolo.svg) · [对照 U-Net 数据流图](https://github.com/Akeeeh/multi-tooth-training#数据流图)
+[查看高清原图](docs/yolo.png) · [查看 SVG 矢量图](docs/yolo.svg) · [对照 U-Net 数据流图](https://github.com/Akeeeh/tooth-fluorescence-unet#数据流图)
 
 ## 从 GitHub 下载并试跑
 
-本项目用 YOLOv8n-seg 预测每块荧光的轮廓，训练标签为单类多边形 TXT。持有同尺寸黑白 PNG 标签时，可以使用配套的 [U-Net 多牙语义分割项目](https://github.com/Akeeeh/multi-tooth-training)。两套代码独立运行。比较时应按人员编号统一分组，保留相同的测试人员。
+本项目用 YOLOv8n-seg 预测每块荧光的轮廓，训练标签为单类多边形 TXT。持有同尺寸黑白 PNG 标签时，可以使用配套的 [U-Net 多牙语义分割项目](https://github.com/Akeeeh/tooth-fluorescence-unet)。两套代码独立运行。比较时应按人员编号统一分组，保留相同的测试人员。
 
 直接克隆公开仓库，在已装好匹配版本的 PyTorch 和 torchvision 的 Python 环境中运行。
 
 ```bash
-git clone https://github.com/Akeeeh/fluorescence-yolo.git
-cd fluorescence-yolo
+git clone https://github.com/Akeeeh/tooth-fluorescence-yolo.git
+cd tooth-fluorescence-yolo
 python -m pip install -r requirements.txt
 python -m unittest -v test_pipeline
 python smoke.py outputs/first_smoke
@@ -119,7 +119,7 @@ flowchart TD
 
 ## 项目系列
 
-[AI 护牙精灵](https://github.com/Akeeeh/ai-tooth-protection-elf)提供 Flutter 与 HTML 演示界面；[U-Net](https://github.com/Akeeeh/multi-tooth-training) 与 [YOLO](https://github.com/Akeeeh/fluorescence-yolo)分别探索语义分割和实例分割。三个项目独立运行，模型尚未接入应用。对照实验应统一人员划分，并在原图尺寸比较前景掩膜。
+[AI 护牙精灵](https://github.com/Akeeeh/ai-tooth-protection-elf)提供 Flutter 与 HTML 演示界面；[U-Net](https://github.com/Akeeeh/tooth-fluorescence-unet) 与 [YOLO](https://github.com/Akeeeh/tooth-fluorescence-yolo)分别探索语义分割和实例分割。三个项目独立运行，模型尚未接入应用。对照实验应统一人员划分，并在原图尺寸比较前景掩膜。
 
 ## 许可与使用范围
 
